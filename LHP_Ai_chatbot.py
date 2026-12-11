@@ -24,7 +24,7 @@ IS_LOCAL = os.name == "nt"
 
 # File lưu dữ liệu cục bộ
 SAVED_FILES_PATH = BASE_DIR / "saved_files.json"
-ICON_PATH = BASE_DIR / "new_icon.png"
+ICON_PATH = BASE_DIR / "avatar.png"  # ảnh đại diện của AI
 
 GEMINI_KEY_PAGE = "https://aistudio.google.com/apikey"
 
@@ -71,6 +71,8 @@ st.set_page_config(
     page_icon=str(ICON_PATH) if ICON_PATH.exists() else "🤖",
     layout="wide",
 )
+# Phóng to ảnh đại diện của AI cho dễ nhìn
+st.html('<style>[data-testid="stChatMessage"] > img { width: 3rem; height: 3rem; }</style>')
 
 
 # Các hàm đọc nội dung file
@@ -344,8 +346,14 @@ if not api_key:
     st.stop()
 
 
+def chat_bubble(role):
+    """Khung tin nhắn. Tin của AI thì có ảnh đại diện."""
+    has_avatar = role == "assistant" and ICON_PATH.exists()
+    return st.chat_message(role, avatar=str(ICON_PATH) if has_avatar else None)
+
+
 def show_message(message):
-    with st.chat_message(message["role"]):
+    with chat_bubble(message["role"]):
         for image in message.get("images", []):
             st.image(image, width=240)
         for name in message.get("documents", {}):
@@ -399,7 +407,7 @@ if prompt:
     show_message(user_message)
     documents.update(new_documents)
 
-    with st.chat_message("assistant"):
+    with chat_bubble("assistant"):
         answer = ""
         try:
             with st.spinner("Thinking..."):
