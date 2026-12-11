@@ -1,0 +1,4 @@
+.env
+.streamlit/secrets.toml
+saved_files.json
+__pycache__/
