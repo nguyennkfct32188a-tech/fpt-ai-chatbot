@@ -1,4 +1,4 @@
-streamlit
+streamlit>=1.67
 openai
 pypdf
 pandas
@@ -6,3 +6,5 @@ openpyxl
 xlrd
 python-docx
 python-dotenv
+pillow
+gTTS
